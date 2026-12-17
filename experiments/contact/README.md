@@ -19,7 +19,7 @@ Each of the six original checkpoints ran the same 32 turns, with simulator reset
 
 The lowest-friction condition increased drops in every training seed. The refined policies kept a relative advantage but held only four targets across the three runs. The local powder and grit perturbations had smaller effects at these settings. [Per-seed scores](benchmark/summary.csv) · [Paired trials](benchmark/trials.csv) · [Protocol](benchmark/design.json)
 
-The replay uses the same refined checkpoint for seed 8003. The dry pen reached 1.87° error and held. With heavy water-film friction it dropped and finished at 16.46°. This is the first matched trial for checkpoint 23 where dry held and heavy water film dropped. [Side-by-side replay](benchmark/dry-vs-heavy-water-film.mp4)
+The replay uses the same refined checkpoint for seed 8003. The dry pen reached 1.87° error and held, with active pen–hand contact on all 100 steps. With heavy water-film friction, active contact fell to 17 steps, the pen dropped after 0.88 s, and final angle error was 16.46°. This is the first matched trial for checkpoint 23 where dry held and heavy water film dropped. [Side-by-side replay](benchmark/dry-vs-heavy-water-film.mp4) · [Per-step contact forces and pen height](benchmark/replay-contact-trace.csv)
 
 ## Wet grip and pose telemetry together
 
@@ -42,7 +42,8 @@ Run from the repository root.
 .venv/bin/python -m unittest -v test_pen_contact
 .venv/bin/python run_pen_contact.py --out runs/contact-benchmark
 .venv/bin/python replay_pen_contact.py --policy eureka-comparison/multi-seed/checkpoints/seed-23/refined.zip \
-  --seed 8003 --condition water_film_heavy --out runs/dry-vs-heavy-water-film.mp4
+  --seed 8003 --condition water_film_heavy --out runs/dry-vs-heavy-water-film.mp4 \
+  --trace runs/replay-contact-trace.csv
 .venv/bin/python run_pen_contact_pose.py --out runs/contact-combined
 ```
 
