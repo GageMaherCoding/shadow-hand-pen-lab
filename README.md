@@ -1,5 +1,20 @@
 # Shadow Hand Pen Lab
 
+## Portfolio case study
+
+Can a simulated five-finger hand turn a pen toward a target and keep its grip when the measurements become unreliable? This project trains PPO policies for 8° and 12° turns in MuJoCo, then tests frozen policies on matched starting grasps and goals. A successful hold requires the pen to stay within 5° of the target and in contact for the final ten simulator steps, with zero drops during the trial.
+
+- **Reward design.** ChatGPT proposed reward recipes with fixed terms, and a local port of Eureka’s feedback and selection logic ranked the candidates. The refined recipe held **60 of 144** targets versus **21 of 144** for Farama’s standard reward, leading in all three matched training seed pairs. Neither group dropped the pen. [Per-seed results and reproduction](eureka-comparison/multi-seed/summary.md) · [Reward adaptation and attribution](eureka-comparison/README.md)
+- **Sensor robustness.** Both groups used the refined reward and the same PPO training budget. Injecting telemetry faults during training raised holds from **14 to 24 out of 144** in the harshest held-out profile. Across all six disturbed profiles, holds fell from **229 to 160 out of 864**. The improvement was specific to the combined stress profile. [All 2,016 trial scores, six checkpoints, and reproduction](experiments/pose/augmentation/README.md)
+
+![Hold rates for the reward comparison and both telemetry comparisons, with the number of successful holds and total turns labeled beside each bar.](experiments/portfolio-results.png)
+
+[Watch the eight-second side-by-side replay](eureka-comparison/paired-pen-turn.mp4). It shows one selected 12° turn from the original held-out reward comparison, seed 4007. The standard policy finished 5.51° from the target and missed the hold. The refined policy finished 4.16° away and held it. [Recorded trial](eureka-comparison/held-out-trials.csv)
+
+These results cover small simulated turns across three training seeds and the specific faults tested. Start with [Mac setup](#set-up-on-a-mac) to re-score the archived checkpoints.
+
+## Open the simulation
+
 Double-click `Open Pen Simulator.command` in Finder to watch the turn in MuJoCo. Drag to orbit, scroll to zoom, and close the viewer when finished. The solid pen is the simulated object. The translucent pen at the side shows the target direction.
 
 The simulation uses Farama's `HandManipulatePenRotate-v1` environment, which gives the five-finger Shadow Hand 20 position commands. Everything runs locally on the Mac. [Environment documentation](https://robotics.farama.org/main/envs/shadow_dexterous_hand/manipulate_pen/)

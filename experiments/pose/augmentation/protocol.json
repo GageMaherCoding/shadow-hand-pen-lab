@@ -1,0 +1,92 @@
+{
+  "question": "Does simulated pen telemetry augmentation improve held targets under fresh pose faults at an equal training budget?",
+  "checkpoints": "Final 204800-step checkpoint for both treatments",
+  "training_seeds": [
+    23,
+    41,
+    67
+  ],
+  "training_steps": 204800,
+  "clean_control_final_sha256": {
+    "23": "2da38ca9939858038fa578338c340dfa7801730e81cfa246f7fc56f1ae6bd890",
+    "41": "844745c74a9d7de4b2aee5aec1ddfcf3ec61dfdab08b3ae44526634b120e6ea2",
+    "67": "92f4283f6a7a2c7fdf12c81ccee386d3772473fe4a36e0e04e075c490daea5a3"
+  },
+  "same_reward": "eureka-comparison/recipes/refined.json",
+  "training_profiles": [
+    "clean",
+    "jitter",
+    "calibration",
+    "delay",
+    "outages",
+    "mixed"
+  ],
+  "evaluation_profiles": {
+    "clean": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "jitter": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "calibration": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 5.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "delay": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 2,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "outages": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.06,
+      "outage_steps": 5
+    },
+    "mixed": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 3.0,
+      "delay_steps": 1,
+      "outage_probability": 0.04,
+      "outage_steps": 4
+    },
+    "stress": {
+      "attitude_noise_deg": 4.0,
+      "position_noise_mm": 2.0,
+      "attitude_bias_deg": 6.0,
+      "delay_steps": 2,
+      "outage_probability": 0.06,
+      "outage_steps": 6
+    }
+  },
+  "combined_stress_profile_in_training": false,
+  "primary_metric": "Paired per-seed difference in held target counts on non-clean profiles; clean fidelity and stress profile reported separately",
+  "pose_development": [
+    7000,
+    24
+  ],
+  "pose_test": [
+    7100,
+    48
+  ]
+}

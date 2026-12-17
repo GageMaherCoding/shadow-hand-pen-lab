@@ -14,6 +14,8 @@ The controller receives hand encoders and a pen reading. The benchmark follows t
 
 Each condition uses the same starting poses, goals, and sensor random seeds across the compared policies. These levels are experimental inputs for a simulated control study.
 
+The [final telemetry augmentation study](augmentation/README.md) compares three pairs of clean-trained and fault-trained checkpoints on 2,016 held-out rollouts. It includes the frozen checkpoints, trial data, and full re-score command.
+
 The [fixed-policy development benchmark](development/README.md) records 864 matched trials. From the repository root, reproduce it with:
 
 ```sh

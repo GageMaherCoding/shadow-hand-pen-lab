@@ -1,0 +1,102 @@
+{
+  "split": "pose_test",
+  "reset_seed_start": 7100,
+  "turns_per_profile": 48,
+  "sensor_seed": "same as the independent simulator reset seed",
+  "profiles": {
+    "clean": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "jitter": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "calibration": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 5.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "delay": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 2,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "outages": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.06,
+      "outage_steps": 5
+    },
+    "mixed": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 3.0,
+      "delay_steps": 1,
+      "outage_probability": 0.04,
+      "outage_steps": 4
+    },
+    "stress": {
+      "attitude_noise_deg": 4.0,
+      "position_noise_mm": 2.0,
+      "attitude_bias_deg": 6.0,
+      "delay_steps": 2,
+      "outage_probability": 0.06,
+      "outage_steps": 6
+    }
+  },
+  "policies": [
+    {
+      "training_seed": 23,
+      "treatment": "clean_trained",
+      "file": "clean-final-23.zip",
+      "sha256": "2da38ca9939858038fa578338c340dfa7801730e81cfa246f7fc56f1ae6bd890"
+    },
+    {
+      "training_seed": 23,
+      "treatment": "augmented",
+      "file": "final.zip",
+      "sha256": "e69efd46efe580ca75def39035be6b57c1a98640cf97f8fd3a9c737f215933cf"
+    },
+    {
+      "training_seed": 41,
+      "treatment": "clean_trained",
+      "file": "clean-final-41.zip",
+      "sha256": "844745c74a9d7de4b2aee5aec1ddfcf3ec61dfdab08b3ae44526634b120e6ea2"
+    },
+    {
+      "training_seed": 41,
+      "treatment": "augmented",
+      "file": "final.zip",
+      "sha256": "c68799ea10267d23bd98144d793d4f61ddfb3b6d83d66e3a29efc009e1544363"
+    },
+    {
+      "training_seed": 67,
+      "treatment": "clean_trained",
+      "file": "clean-final-67.zip",
+      "sha256": "92f4283f6a7a2c7fdf12c81ccee386d3772473fe4a36e0e04e075c490daea5a3"
+    },
+    {
+      "training_seed": 67,
+      "treatment": "augmented",
+      "file": "final.zip",
+      "sha256": "c47c27cd275f3984814f9dd7bba4246c7e2bf14c8d0a292a4bf0dec26adf90e3"
+    }
+  ]
+}
