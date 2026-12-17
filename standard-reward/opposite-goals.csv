@@ -1,0 +1,17 @@
+controller,seed,axis,degrees_toward_positive_goal,degrees_toward_negative_goal,dropped_positive,dropped_negative,follows_both
+neutral,5000,x,6.451694,-6.451694,0,0,0
+neutral,5000,y,1.068232,-1.068232,0,0,0
+neutral,5001,x,2.69959,-2.69959,0,0,0
+neutral,5001,y,-0.873529,0.873529,0,0,0
+neutral,5002,x,-0.433098,0.433098,0,0,0
+neutral,5002,y,-1.51036,1.51036,0,0,0
+neutral,5003,x,-0.508961,0.508961,0,0,0
+neutral,5003,y,-1.612405,1.612405,0,0,0
+trained,5000,x,7.218558,1.170894,0,0,0
+trained,5000,y,8.544085,4.33776,0,0,1
+trained,5001,x,3.905848,3.952128,0,0,1
+trained,5001,y,6.785496,6.403238,0,0,1
+trained,5002,x,2.638348,4.414051,0,0,1
+trained,5002,y,1.996692,6.101766,0,0,0
+trained,5003,x,1.064002,6.813076,0,0,0
+trained,5003,y,2.901914,7.593261,0,0,1

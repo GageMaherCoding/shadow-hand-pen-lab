@@ -1,0 +1,41 @@
+{
+  "training_seeds": [
+    23,
+    41,
+    67
+  ],
+  "steps_per_run": 204800,
+  "development_eval_every": 20480,
+  "goal_relative_observations": true,
+  "comparison": [
+    "standard_farama_dense",
+    "fixed_eureka_refined"
+  ],
+  "checkpoint_selection_split": "development",
+  "checkpoint_selection_key": [
+    "more_holds",
+    "fewer_drops",
+    "lower_mean_final_angle_error"
+  ],
+  "primary_result": "paired held-target counts for each training seed",
+  "test": {
+    "split": "replication",
+    "first_seed": 6000,
+    "count": 48,
+    "shared_across_rewards_and_training_seeds": true,
+    "split_revision": "Changed before any scoring because the earlier opposite-direction diagnostic had already used reset seeds 5000–5003."
+  },
+  "versions": {
+    "gymnasium-robotics": "1.4.2",
+    "mujoco": "3.10.0",
+    "stable-baselines3": "2.9.0",
+    "torch": "2.9.1"
+  },
+  "source_sha256": {
+    "train_pen.py": "0c27a26235e4321680a1fdeb3a472d551c67119cf73928944cb1c13aadcdbe16",
+    "pen_benchmark.py": "288913d2ca1544087729662269ac3731962a70a5a3774c0492658281965f616f",
+    "pen_lab.py": "fb372a66cf6722d1bf6374be10a7985735f076cd998db468fbc7f9e36fb6cc19",
+    "pen_rewards.py": "a171cc0d97fce6ce49230aa97b78ea5c47185de288761e5ba21c16062e104c69",
+    "eureka-comparison/recipes/refined.json": "ba1fb25ce5110e11d8e51fbae80ffced5c660a0b9033fd6f7b3df8b69749aaab"
+  }
+}

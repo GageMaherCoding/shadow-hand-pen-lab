@@ -1,0 +1,11 @@
+{
+  "selection_split": "selection",
+  "final_split": "test",
+  "adapted_recipe": "refined",
+  "training_seed": 19,
+  "steps_per_recipe": 204800,
+  "policy_sha256": {
+    "standard": "c6ed1990f44de9adca91aa29beaaaccf374dc2019102333f21cfcd2d31df0322",
+    "refined": "9a039b50ed8801e211db1af07ef7f825987f631d9d81809b940612b637772b29"
+  }
+}

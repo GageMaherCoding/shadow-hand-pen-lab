@@ -1,0 +1,41 @@
+{
+  "protocol_sha256": "6df9143860353906322f083854e4dcc3cf2cb323d56ec851f725539886aaa839",
+  "selected_checkpoints": [
+    {
+      "training_seed": 23,
+      "reward": "standard",
+      "selected_step": 163840,
+      "sha256": "931accc73b44c40c3a5c2fd8cee5872fdf3aea0c74131dc36733ff4f5116d3ee"
+    },
+    {
+      "training_seed": 23,
+      "reward": "refined",
+      "selected_step": 143360,
+      "sha256": "4398ba0e9dc141c908b58fd4dcec6e99fe0aef418e552b7835114ef463b1409c"
+    },
+    {
+      "training_seed": 41,
+      "reward": "standard",
+      "selected_step": 184320,
+      "sha256": "78eed6e38be4a4c289a316bad324461ce1f84511cf6bfc0afb3af4d8d79440f1"
+    },
+    {
+      "training_seed": 41,
+      "reward": "refined",
+      "selected_step": 204800,
+      "sha256": "844745c74a9d7de4b2aee5aec1ddfcf3ec61dfdab08b3ae44526634b120e6ea2"
+    },
+    {
+      "training_seed": 67,
+      "reward": "standard",
+      "selected_step": 204800,
+      "sha256": "d087ddfaf7db2fb7077b00452196e4d36d4603058a1c28b30a83e27ea9cb168a"
+    },
+    {
+      "training_seed": 67,
+      "reward": "refined",
+      "selected_step": 204800,
+      "sha256": "92f4283f6a7a2c7fdf12c81ccee386d3772473fe4a36e0e04e075c490daea5a3"
+    }
+  ]
+}

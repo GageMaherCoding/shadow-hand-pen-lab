@@ -1,0 +1,9 @@
+split,seed,direction,target_angle_deg,initial_error_deg,final_error_deg,dropped,held_target
+development,2000,local+x,8.0,8.0,9.104346,0,0
+development,2001,local-x,8.0,8.0,9.58509,0,0
+development,2002,local+y,8.0,8.0,8.972977,0,0
+development,2003,local-y,8.0,8.0,6.430961,0,0
+development,2004,local+x,12.0,12.0,12.752961,0,0
+development,2005,local-x,12.0,12.0,11.417574,0,0
+development,2006,local+y,12.0,12.0,12.922236,0,0
+development,2007,local-y,12.0,12.0,10.175943,0,0
