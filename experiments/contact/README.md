@@ -21,6 +21,19 @@ The lowest-friction condition increased drops in every training seed. The refine
 
 The replay uses the same refined checkpoint for seed 8003. The dry pen reached 1.87° error and held. With heavy water-film friction it dropped and finished at 16.46°. This is the first matched trial for checkpoint 23 where dry held and heavy water film dropped. [Side-by-side replay](benchmark/dry-vs-heavy-water-film.mp4)
 
+## Wet grip and pose telemetry together
+
+This 2×2 comparison crosses dry or 55% pen friction with clean or mixed pose telemetry. The mixed settings perturb pose estimates and delay some readings. The six fixed checkpoints ran 16 additional matched turns with reset seeds 8032–8047. The telemetry sequence for each turn is shared across both contact conditions.
+
+| Contact | Telemetry | Standard holds | Refined holds | Refined drops |
+| --- | --- | ---: | ---: | ---: |
+| Dry | Clean | 10/48 | 21/48 | 0/48 |
+| Dry | Mixed | 7/48 | 18/48 | 0/48 |
+| 55% friction | Clean | 6/48 | 13/48 | 0/48 |
+| 55% friction | Mixed | 8/48 | 7/48 | 1/48 |
+
+For the refined checkpoints, the telemetry faults cost three holds on dry contacts and six on wet contacts. The difference of these paired changes was three fewer holds under the wet setting. Standard checkpoints held few targets in every cell and dropped zero pens. These are descriptive paired results from three training seeds. [Protocol](combined/design.json) · [Per-seed scores](combined/summary.csv) · [Raw trials](combined/trials.csv) · [Paired effects](combined/interactions.csv)
+
 ## Reproduce
 
 Run from the repository root.
@@ -30,6 +43,7 @@ Run from the repository root.
 .venv/bin/python run_pen_contact.py --out runs/contact-benchmark
 .venv/bin/python replay_pen_contact.py --policy eureka-comparison/multi-seed/checkpoints/seed-23/refined.zip \
   --seed 8003 --condition water_film_heavy --out runs/dry-vs-heavy-water-film.mp4
+.venv/bin/python run_pen_contact_pose.py --out runs/contact-combined
 ```
 
 The checks verify exact dry reset and trajectory parity, equivalent nominal contact-pair physics, actual effective friction at runtime, contact scope, and independence after reset.
