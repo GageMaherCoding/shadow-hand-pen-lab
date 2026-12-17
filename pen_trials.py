@@ -9,6 +9,13 @@ SPLITS = {
     "selection": (3000, 16),
     "test": (4000, 24),
     "replication": (6000, 48),
+    "pose_development": (7000, 24),
+    "pose_test": (7100, 48),
+    "contact_test": (8000, 32),
+    "contact_combined": (8032, 16),
+    "contact_generalization": (8048, 48),
+    "camera_control_pilot": (9080, 8),
+    "camera_control_test": (9100, 16),
 }
 ANGLES = (8.0, 12.0)
 TURN_AXES = {

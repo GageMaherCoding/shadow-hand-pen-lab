@@ -39,7 +39,7 @@ def replay(policy, trial, split, out, label="Shadow Hand"):
     ):
         hand, visual_hand = env.unwrapped, visual.unwrapped
         obs = reset_for_trial(env, trial)
-        choose_action = policy_controller(policy)
+        choose_action = policy_controller(policy, env.unwrapped.dt)
         palm = hand.data.body("robot0:palm")
         start_palm = palm.xmat.reshape(3, 3).copy()
         start_pen = start_palm.T @ pen_axis(obs["achieved_goal"][3:])

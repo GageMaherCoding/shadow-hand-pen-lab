@@ -31,23 +31,27 @@ def reset_for_trial(env, trial):
     return set_turn_goal(env, obs, trial.angle_deg, trial.direction)
 
 
+def score_trial(env, controller, trial, split):
+    obs = reset_for_trial(env, trial)
+    initial_error = axis_error(obs["achieved_goal"], obs["desired_goal"])
+    error, dropped, held = measure_controller(
+        env, controller, env.spec.max_episode_steps, observation=obs
+    )
+    return {
+        "split": split,
+        "seed": trial.seed,
+        "direction": trial.direction,
+        "target_angle_deg": trial.angle_deg,
+        "initial_error_deg": round(initial_error, 6),
+        "final_error_deg": round(error, 6),
+        "dropped": int(dropped),
+        "held_target": int(held),
+    }
+
+
 def score_trials(env, controller, split):
     for trial in trials(split):
-        obs = reset_for_trial(env, trial)
-        initial_error = axis_error(obs["achieved_goal"], obs["desired_goal"])
-        error, dropped, held = measure_controller(
-            env, controller, env.spec.max_episode_steps, observation=obs
-        )
-        yield {
-            "split": split,
-            "seed": trial.seed,
-            "direction": trial.direction,
-            "target_angle_deg": trial.angle_deg,
-            "initial_error_deg": round(initial_error, 6),
-            "final_error_deg": round(error, 6),
-            "dropped": int(dropped),
-            "held_target": int(held),
-        }
+        yield score_trial(env, controller, trial, split)
 
 
 def neutral_results(split):

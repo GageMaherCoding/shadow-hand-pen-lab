@@ -1,6 +1,7 @@
-"""Train CPU PPO on small pen turns using Farama's unchanged dense reward."""
+"""Train CPU PPO on small pen turns with optional reward and sensor experiments."""
 
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 
@@ -13,9 +14,12 @@ from stable_baselines3.common.callbacks import BaseCallback
 from stable_baselines3.common.vec_env import DummyVecEnv
 import torch
 
+from pen_axis_observation import AxisObservation, axis_controller
 from pen_benchmark import ANGLES, SPLITS, TURN_AXES, score_trials, set_turn_goal, write_results
 from pen_lab import TASK, pen_axis
+from pen_pose_benchmark import score_pose_trials
 from pen_rewards import ShapedReward, load_reward
+from pen_sensor import PROFILES, ObservedPen
 
 
 N_ENVS = 4
@@ -68,11 +72,16 @@ class RelativeGoal(gym.ObservationWrapper):
 
 def policy_observation(model, observation):
     if "relative_turn" in model.observation_space.spaces:
-        return add_relative_turn(observation)
-    return observation
+        observation = add_relative_turn(observation)
+    return {name: observation[name] for name in model.observation_space.spaces}
 
 
-def policy_controller(model):
+def policy_controller(model, timestep=None):
+    if set(model.observation_space.spaces) == {"hand", "pen"}:
+        if timestep is None:
+            raise ValueError("An axis policy needs the simulator control timestep.")
+        return axis_controller(model, timestep, finger_action)
+
     def choose(observation, _step):
         action, _ = model.predict(policy_observation(model, observation), deterministic=True)
         return finger_action(action)
@@ -81,7 +90,7 @@ def policy_controller(model):
 
 
 def evaluate(model, env, split):
-    return list(score_trials(env, policy_controller(model), split))
+    return list(score_trials(env, policy_controller(model, env.unwrapped.dt), split))
 
 
 def summary(rows):
@@ -129,14 +138,28 @@ def train(args):
     reflection_log = RewardReflectionLog(recipe) if recipe else None
     if recipe:
         (args.out / "reward.json").write_text(json.dumps(recipe, indent=2) + "\n", encoding="utf-8")
+    if args.pose_train or args.pose_validate:
+        sensor_config = {
+            "training_seed": args.seed,
+            "training_steps": args.steps,
+            "axis_only": args.axis_features,
+            "training_profiles": {name: asdict(PROFILES[name]) for name in args.pose_train or []},
+            "development_profiles": {name: asdict(PROFILES[name]) for name in args.pose_validate or []},
+        }
+        (args.out / "pose-config.json").write_text(json.dumps(sensor_config, indent=2) + "\n", encoding="utf-8")
 
-    def make_env():
+    def make_env(index):
         env = SmallTurns()
         if recipe:
             env = ShapedReward(env, recipe)
+        if args.pose_train:
+            profiles = (PROFILES[name] for name in args.pose_train)
+            env = ObservedPen(env, profiles, seed=args.seed + index)
+        if args.axis_features:
+            return AxisObservation(env)
         return RelativeGoal(env) if args.goal_features else env
 
-    train_env = DummyVecEnv([make_env for _ in range(N_ENVS)])
+    train_env = DummyVecEnv([lambda index=index: make_env(index) for index in range(N_ENVS)])
     try:
         model = PPO(
             "MultiInputPolicy",
@@ -155,7 +178,13 @@ def train(args):
         best_step = 0
         with gym.make(TASK) as eval_env:
             while True:
-                rows = evaluate(model, eval_env, "development")
+                if args.pose_validate:
+                    rows = list(score_pose_trials(
+                        eval_env, policy_controller(model, eval_env.unwrapped.dt),
+                        "pose_development", args.pose_validate
+                    ))
+                else:
+                    rows = evaluate(model, eval_env, "development")
                 metrics = summary(rows)
                 step = model.num_timesteps
                 terms = reflection_log.take_means() if reflection_log else {}
@@ -202,8 +231,14 @@ def main():
     training.add_argument("--steps", type=int, default=204_800)
     training.add_argument("--eval-every", type=int, default=20_480)
     training.add_argument("--seed", type=int, default=19)
-    training.add_argument("--goal-features", action="store_true", help="Include the turn direction in the pen's frame.")
+    features = training.add_mutually_exclusive_group()
+    features.add_argument("--goal-features", action="store_true", help="Include the turn direction in the pen's frame.")
+    features.add_argument("--axis-features", action="store_true", help="Train using 3D center and axis measurements and hand encoders.")
     training.add_argument("--reward-spec", type=Path, help="Train from a bounded JSON reward recipe instead of the stock reward.")
+    training.add_argument("--pose-train", nargs="+", choices=PROFILES,
+                          help="Sample one of these pose fault profiles at each training reset.")
+    training.add_argument("--pose-validate", nargs="+", choices=PROFILES,
+                          help="Pick checkpoints on these profiles using the reserved pose development split.")
     training.add_argument("--out", required=True, type=Path)
     scoring = sub.add_parser("evaluate")
     scoring.add_argument("--policy", required=True, type=Path)
@@ -213,6 +248,8 @@ def main():
     if args.mode == "train" and any(value < ROLLOUT_SIZE or value % ROLLOUT_SIZE
                                     for value in (args.steps, args.eval_every)):
         parser.error(f"training and evaluation intervals must be positive multiples of {ROLLOUT_SIZE}")
+    if args.mode == "train" and args.pose_validate and len(set(args.pose_validate)) != len(args.pose_validate):
+        parser.error("pass each development profile to --pose-validate only once")
 
     gym.register_envs(gymnasium_robotics)
     torch.set_num_threads(1)
