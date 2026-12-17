@@ -1,0 +1,73 @@
+{
+  "training_seed": 23,
+  "training_steps": 204800,
+  "axis_only": true,
+  "training_profiles": {
+    "clean": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "jitter": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "calibration": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 5.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "delay": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 2,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "outages": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.06,
+      "outage_steps": 5
+    },
+    "mixed": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 3.0,
+      "delay_steps": 1,
+      "outage_probability": 0.04,
+      "outage_steps": 4
+    }
+  },
+  "development_profiles": {
+    "clean": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "mixed": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 3.0,
+      "delay_steps": 1,
+      "outage_probability": 0.04,
+      "outage_steps": 4
+    }
+  }
+}

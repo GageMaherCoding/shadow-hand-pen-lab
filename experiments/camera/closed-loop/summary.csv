@@ -1,0 +1,6 @@
+training_seed,treatment,condition,trials,held,dropped,mean_final_error_deg,camera_frames,valid_frames
+23,axis_augmented,truth,16,2,0,7.992596,0,0
+23,axis_augmented,day,16,2,0,7.962393,1600,1600
+23,axis_augmented,night,16,0,0,9.917926,1600,0
+23,axis_augmented,night_task_lamp,16,2,0,7.964969,1600,1600
+23,axis_augmented,droplets,16,1,0,7.943687,1600,1600

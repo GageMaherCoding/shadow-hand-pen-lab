@@ -1,0 +1,60 @@
+{
+  "split": "camera_control_test",
+  "reset_seeds": [
+    9100,
+    9101,
+    9102,
+    9103,
+    9104,
+    9105,
+    9106,
+    9107,
+    9108,
+    9109,
+    9110,
+    9111,
+    9112,
+    9113,
+    9114,
+    9115
+  ],
+  "lens_seed": 7302,
+  "conditions": [
+    {
+      "name": "day",
+      "illumination": 1.0,
+      "artifact": null,
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "night",
+      "illumination": 0.04,
+      "artifact": null,
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "night_task_lamp",
+      "illumination": 0.04,
+      "artifact": null,
+      "views": 3,
+      "task_lamp": true
+    },
+    {
+      "name": "droplets",
+      "illumination": 1.0,
+      "artifact": "droplets",
+      "views": 3,
+      "task_lamp": false
+    }
+  ],
+  "truth_axis_reference": true,
+  "policies": [
+    {
+      "seed": 23,
+      "treatment": "axis_augmented",
+      "sha256": "26ad825213ba9f183eb42db7d82add52f2e7dda835cd86ff821b3f31ca64a1a9"
+    }
+  ]
+}
