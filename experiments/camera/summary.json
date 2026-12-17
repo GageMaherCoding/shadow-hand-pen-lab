@@ -1,0 +1,235 @@
+{
+  "simulator": {
+    "task": "HandManipulatePenRotate-v1",
+    "mujoco": "3.10.0",
+    "gymnasium_robotics": "1.4.2"
+  },
+  "policy_sha256": "9a039b50ed8801e211db1af07ef7f825987f631d9d81809b940612b637772b29",
+  "trial_seed_range": [
+    9050,
+    9065
+  ],
+  "sample_steps": [
+    0,
+    20,
+    50,
+    100
+  ],
+  "view_azimuth_elevation_deg": [
+    [
+      23.0,
+      -45.0
+    ],
+    [
+      138.0,
+      -55.0
+    ],
+    [
+      257.0,
+      -55.0
+    ]
+  ],
+  "frame_size_px": 256,
+  "marker_span_m": 0.214,
+  "lens_mask_seed_start": 1986,
+  "task_lamp": {
+    "position_m": [
+      1.16,
+      0.73,
+      0.53
+    ],
+    "aim_m": [
+      1.0,
+      0.9,
+      0.15
+    ],
+    "diffuse": 0.72,
+    "cutoff_deg": 44.0
+  },
+  "scenarios": [
+    {
+      "name": "day",
+      "illumination": 1.0,
+      "artifact": null,
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "day_two_views",
+      "illumination": 1.0,
+      "artifact": null,
+      "views": 2,
+      "task_lamp": false
+    },
+    {
+      "name": "dim",
+      "illumination": 0.12,
+      "artifact": null,
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "night",
+      "illumination": 0.04,
+      "artifact": null,
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "night_task_lamp",
+      "illumination": 0.04,
+      "artifact": null,
+      "views": 3,
+      "task_lamp": true
+    },
+    {
+      "name": "dust",
+      "illumination": 1.0,
+      "artifact": "dust",
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "droplets",
+      "illumination": 1.0,
+      "artifact": "droplets",
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "droplets_two_views",
+      "illumination": 1.0,
+      "artifact": "droplets",
+      "views": 2,
+      "task_lamp": false
+    },
+    {
+      "name": "glare",
+      "illumination": 1.0,
+      "artifact": "glare",
+      "views": 3,
+      "task_lamp": false
+    },
+    {
+      "name": "glare_two_views",
+      "illumination": 1.0,
+      "artifact": "glare",
+      "views": 2,
+      "task_lamp": false
+    }
+  ],
+  "summary": {
+    "day": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.106,
+      "p95_axis_error_deg": 0.303,
+      "median_center_error_mm": 2.151,
+      "statuses": {
+        "ok": 64
+      }
+    },
+    "day_two_views": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.106,
+      "p95_axis_error_deg": 0.226,
+      "median_center_error_mm": 2.547,
+      "statuses": {
+        "ok": 64
+      }
+    },
+    "dim": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.121,
+      "p95_axis_error_deg": 0.293,
+      "median_center_error_mm": 3.314,
+      "statuses": {
+        "ok": 64
+      }
+    },
+    "night": {
+      "samples": 64,
+      "valid": 0,
+      "within_5_deg": 0,
+      "median_axis_error_deg": null,
+      "p95_axis_error_deg": null,
+      "median_center_error_mm": null,
+      "statuses": {
+        "insufficient_marker_views": 64
+      }
+    },
+    "night_task_lamp": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.141,
+      "p95_axis_error_deg": 0.271,
+      "median_center_error_mm": 3.835,
+      "statuses": {
+        "ok": 64
+      }
+    },
+    "dust": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.149,
+      "p95_axis_error_deg": 0.336,
+      "median_center_error_mm": 2.024,
+      "statuses": {
+        "ok": 64
+      }
+    },
+    "droplets": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.932,
+      "p95_axis_error_deg": 1.768,
+      "median_center_error_mm": 2.299,
+      "statuses": {
+        "ok": 64
+      }
+    },
+    "droplets_two_views": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.774,
+      "p95_axis_error_deg": 1.24,
+      "median_center_error_mm": 4.243,
+      "statuses": {
+        "ok": 64
+      }
+    },
+    "glare": {
+      "samples": 64,
+      "valid": 57,
+      "within_5_deg": 57,
+      "median_axis_error_deg": 0.404,
+      "p95_axis_error_deg": 0.838,
+      "median_center_error_mm": 2.916,
+      "statuses": {
+        "ok": 57,
+        "insufficient_marker_views": 7
+      }
+    },
+    "glare_two_views": {
+      "samples": 64,
+      "valid": 57,
+      "within_5_deg": 57,
+      "median_axis_error_deg": 0.146,
+      "p95_axis_error_deg": 0.624,
+      "median_center_error_mm": 2.996,
+      "statuses": {
+        "ok": 57,
+        "insufficient_marker_views": 7
+      }
+    }
+  }
+}

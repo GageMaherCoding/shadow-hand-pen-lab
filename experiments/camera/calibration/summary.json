@@ -1,0 +1,138 @@
+{
+  "policy_sha256": "9a039b50ed8801e211db1af07ef7f825987f631d9d81809b940612b637772b29",
+  "trial_seed_range": [
+    9150,
+    9165
+  ],
+  "sample_steps": [
+    0,
+    20,
+    50,
+    100
+  ],
+  "shifted_camera_index": 0,
+  "azimuth_shifts_deg": [
+    2,
+    5
+  ],
+  "actual_camera_displacement_mm": {
+    "2": 10.613,
+    "5": 26.525
+  },
+  "high_confidence_cutoff": 0.6,
+  "position_tolerance_mm": 10.0,
+  "axis_tolerance_deg": 5.0,
+  "summary": {
+    "nominal": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.085,
+      "p95_axis_error_deg": 0.21,
+      "median_center_error_mm": 2.142,
+      "statuses": {
+        "ok": 64
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_2deg_stale_three": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.828,
+      "p95_axis_error_deg": 1.012,
+      "median_center_error_mm": 1.911,
+      "statuses": {
+        "ok": 64
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_2deg_stale_two": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 1.566,
+      "p95_axis_error_deg": 1.665,
+      "median_center_error_mm": 2.198,
+      "statuses": {
+        "ok": 64
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_2deg_recalibrated": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.075,
+      "p95_axis_error_deg": 0.255,
+      "median_center_error_mm": 2.168,
+      "statuses": {
+        "ok": 64
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_2deg_skip_moved": {
+      "samples": 64,
+      "valid": 57,
+      "within_5_deg": 57,
+      "median_axis_error_deg": 0.101,
+      "p95_axis_error_deg": 0.343,
+      "median_center_error_mm": 1.706,
+      "statuses": {
+        "ok": 57,
+        "insufficient_marker_views": 7
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_5deg_stale_three": {
+      "samples": 64,
+      "valid": 57,
+      "within_5_deg": 57,
+      "median_axis_error_deg": 0.101,
+      "p95_axis_error_deg": 0.913,
+      "median_center_error_mm": 1.706,
+      "statuses": {
+        "ok": 57,
+        "inconsistent_geometry": 7
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_5deg_stale_two": {
+      "samples": 64,
+      "valid": 0,
+      "within_5_deg": 0,
+      "median_axis_error_deg": null,
+      "p95_axis_error_deg": null,
+      "median_center_error_mm": null,
+      "statuses": {
+        "inconsistent_geometry": 64
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_5deg_recalibrated": {
+      "samples": 64,
+      "valid": 64,
+      "within_5_deg": 64,
+      "median_axis_error_deg": 0.082,
+      "p95_axis_error_deg": 0.259,
+      "median_center_error_mm": 2.189,
+      "statuses": {
+        "ok": 64
+      },
+      "high_confidence_out_of_tolerance": 0
+    },
+    "bump_5deg_skip_moved": {
+      "samples": 64,
+      "valid": 57,
+      "within_5_deg": 57,
+      "median_axis_error_deg": 0.101,
+      "p95_axis_error_deg": 0.343,
+      "median_center_error_mm": 1.706,
+      "statuses": {
+        "ok": 57,
+        "insufficient_marker_views": 7
+      },
+      "high_confidence_out_of_tolerance": 0
+    }
+  }
+}
