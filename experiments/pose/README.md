@@ -14,10 +14,11 @@ The controller receives hand encoders and a pen reading. The benchmark follows t
 
 Each condition uses the same starting poses, goals, and sensor random seeds across the compared policies. These levels are experimental inputs for a simulated control study.
 
-From the repository root, replay the fixed six-policy development benchmark:
+The [fixed-policy development benchmark](development/README.md) records 864 matched trials. From the repository root, reproduce it with:
 
 ```sh
-.venv/bin/python run_pen_pose.py --split pose_development --out runs/pose-fixed-check
+.venv/bin/python run_pen_pose.py --split pose_development \
+  --profiles clean jitter calibration delay outages mixed --out runs/pose-fixed-check
 ```
 
 For a new training run with injected faults, use a fresh output directory. This command keeps the Eureka reward fixed and chooses snapshots using the 24 development starts under the clean and mixed profiles.

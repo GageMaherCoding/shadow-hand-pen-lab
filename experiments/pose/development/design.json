@@ -1,0 +1,94 @@
+{
+  "split": "pose_development",
+  "reset_seed_start": 7000,
+  "turns_per_profile": 24,
+  "sensor_seed": "same as the independent simulator reset seed",
+  "profiles": {
+    "clean": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "jitter": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "calibration": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 5.0,
+      "delay_steps": 0,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "delay": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 2,
+      "outage_probability": 0.0,
+      "outage_steps": 0
+    },
+    "outages": {
+      "attitude_noise_deg": 0.0,
+      "position_noise_mm": 0.0,
+      "attitude_bias_deg": 0.0,
+      "delay_steps": 0,
+      "outage_probability": 0.06,
+      "outage_steps": 5
+    },
+    "mixed": {
+      "attitude_noise_deg": 2.0,
+      "position_noise_mm": 1.0,
+      "attitude_bias_deg": 3.0,
+      "delay_steps": 1,
+      "outage_probability": 0.04,
+      "outage_steps": 4
+    }
+  },
+  "policies": [
+    {
+      "training_seed": 23,
+      "treatment": "standard",
+      "file": "standard.zip",
+      "sha256": "931accc73b44c40c3a5c2fd8cee5872fdf3aea0c74131dc36733ff4f5116d3ee"
+    },
+    {
+      "training_seed": 23,
+      "treatment": "refined",
+      "file": "refined.zip",
+      "sha256": "4398ba0e9dc141c908b58fd4dcec6e99fe0aef418e552b7835114ef463b1409c"
+    },
+    {
+      "training_seed": 41,
+      "treatment": "standard",
+      "file": "standard.zip",
+      "sha256": "78eed6e38be4a4c289a316bad324461ce1f84511cf6bfc0afb3af4d8d79440f1"
+    },
+    {
+      "training_seed": 41,
+      "treatment": "refined",
+      "file": "refined.zip",
+      "sha256": "844745c74a9d7de4b2aee5aec1ddfcf3ec61dfdab08b3ae44526634b120e6ea2"
+    },
+    {
+      "training_seed": 67,
+      "treatment": "standard",
+      "file": "standard.zip",
+      "sha256": "d087ddfaf7db2fb7077b00452196e4d36d4603058a1c28b30a83e27ea9cb168a"
+    },
+    {
+      "training_seed": 67,
+      "treatment": "refined",
+      "file": "refined.zip",
+      "sha256": "92f4283f6a7a2c7fdf12c81ccee386d3772473fe4a36e0e04e075c490daea5a3"
+    }
+  ]
+}
