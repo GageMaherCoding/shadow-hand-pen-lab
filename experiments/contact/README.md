@@ -34,6 +34,18 @@ This 2×2 comparison crosses dry or 55% pen friction with clean or mixed pose te
 
 For the refined checkpoints, the telemetry faults cost three holds on dry contacts and six on wet contacts. The difference of these paired changes was three fewer holds under the wet setting. Standard checkpoints held few targets in every cell and dropped zero pens. These are descriptive paired results from three training seeds. [Protocol](combined/design.json) · [Per-seed scores](combined/summary.csv) · [Raw trials](combined/trials.csv) · [Paired effects](combined/interactions.csv)
 
+## Training for changing grip
+
+Two frozen refined checkpoints each branched into dry continuation and continuation with a uniformly sampled grip condition at every episode reset. Both branches inherited the same checkpoint, optimizer, and continuation seed and ran 81,920 more PPO steps. The final checkpoints were frozen before scoring on 48 new turns per starting checkpoint (8048–8095). The wet test settings use an unseen 42% full-pen friction and 38% friction on the thumb and palm region.
+
+| Checkpoint | Dry holds | 42% full-pen holds | 42% full-pen drops | Damp thumb and palm holds |
+| --- | ---: | ---: | ---: | ---: |
+| Starting refined | 36/96 | 13/96 | 2/96 | 35/96 |
+| Dry continuation | 36/96 | 24/96 | 6/96 | 36/96 |
+| Contact randomization | 39/96 | 18/96 | 0/96 | 39/96 |
+
+Compared with dry continuation, contact randomization eliminated six drops in the unseen full-pen challenge and held six fewer targets there. It held three additional targets on dry and damp-patch turns. The drop difference came from starting seed 41. Both randomized checkpoints scored fewer full-pen holds than their own dry continuation. Dry and damp-patch testing recorded zero drops in all arms. [Protocol](continuation/design.json) · [Per-seed scores](continuation/summary.csv) · [Raw trials](continuation/trials.csv) · [Checkpoint hashes](continuation/frozen-checkpoints.json)
+
 ## Reproduce
 
 Run from the repository root.
@@ -45,6 +57,7 @@ Run from the repository root.
   --seed 8003 --condition water_film_heavy --out runs/dry-vs-heavy-water-film.mp4 \
   --trace runs/replay-contact-trace.csv
 .venv/bin/python run_pen_contact_pose.py --out runs/contact-combined
+.venv/bin/python train_pen_contact.py --out runs/contact-continuation
 ```
 
 The checks verify exact dry reset and trajectory parity, equivalent nominal contact-pair physics, actual effective friction at runtime, contact scope, and independence after reset.

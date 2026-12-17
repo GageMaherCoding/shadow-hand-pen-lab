@@ -1,0 +1,72 @@
+{
+  "continuation_steps": 81920,
+  "learning_rate": 0.0001,
+  "recipe_sha256": "ba1fb25ce5110e11d8e51fbae80ffced5c660a0b9033fd6f7b3df8b69749aaab",
+  "starts": [
+    {
+      "initial_training_seed": 23,
+      "initial_checkpoint_sha256": "4398ba0e9dc141c908b58fd4dcec6e99fe0aef418e552b7835114ef463b1409c",
+      "continuation_seed": 1023
+    },
+    {
+      "initial_training_seed": 41,
+      "initial_checkpoint_sha256": "844745c74a9d7de4b2aee5aec1ddfcf3ec61dfdab08b3ae44526634b120e6ea2",
+      "continuation_seed": 1041
+    }
+  ],
+  "training_conditions": {
+    "dry_continuation": {
+      "dry": {
+        "slip_scale": 1.0,
+        "twist_scale": 1.0,
+        "hand_geom_prefixes": []
+      }
+    },
+    "contact_randomization": {
+      "dry": {
+        "slip_scale": 1.0,
+        "twist_scale": 1.0,
+        "hand_geom_prefixes": []
+      },
+      "water_film_light": {
+        "slip_scale": 0.8,
+        "twist_scale": 0.8,
+        "hand_geom_prefixes": []
+      },
+      "water_film_medium": {
+        "slip_scale": 0.55,
+        "twist_scale": 0.55,
+        "hand_geom_prefixes": []
+      },
+      "water_film_heavy": {
+        "slip_scale": 0.3,
+        "twist_scale": 0.3,
+        "hand_geom_prefixes": []
+      }
+    }
+  },
+  "checkpoint_selection": "Final continuation step, frozen before evaluation",
+  "test_split": "contact_generalization",
+  "test_first_seed": 8048,
+  "test_trials_per_condition": 48,
+  "test_conditions": {
+    "dry": {
+      "slip_scale": 1.0,
+      "twist_scale": 1.0,
+      "hand_geom_prefixes": []
+    },
+    "water_film_intermediate": {
+      "slip_scale": 0.42,
+      "twist_scale": 0.42,
+      "hand_geom_prefixes": []
+    },
+    "splash_on_thumb_palm": {
+      "slip_scale": 0.38,
+      "twist_scale": 0.38,
+      "hand_geom_prefixes": [
+        "robot0:C_th",
+        "robot0:C_palm"
+      ]
+    }
+  }
+}

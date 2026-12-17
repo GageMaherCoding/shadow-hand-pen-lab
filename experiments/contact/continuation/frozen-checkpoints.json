@@ -1,0 +1,32 @@
+[
+  {
+    "initial_training_seed": 23,
+    "checkpoint": "starting_refined",
+    "sha256": "4398ba0e9dc141c908b58fd4dcec6e99fe0aef418e552b7835114ef463b1409c"
+  },
+  {
+    "initial_training_seed": 23,
+    "checkpoint": "dry_continuation",
+    "sha256": "15a7b3b8043f26d314cfb73499176f3aa8778bc6664a3f98ef7a2d3f13e6fd32"
+  },
+  {
+    "initial_training_seed": 23,
+    "checkpoint": "contact_randomization",
+    "sha256": "4969e889cd286b7d9f8985d79f068c306f0339282fceb2d2c1148488d7600e93"
+  },
+  {
+    "initial_training_seed": 41,
+    "checkpoint": "starting_refined",
+    "sha256": "844745c74a9d7de4b2aee5aec1ddfcf3ec61dfdab08b3ae44526634b120e6ea2"
+  },
+  {
+    "initial_training_seed": 41,
+    "checkpoint": "dry_continuation",
+    "sha256": "6aac8c0b463c36e4cc87cfef61891c845575ab1acd29a2104ee5ceac658a377e"
+  },
+  {
+    "initial_training_seed": 41,
+    "checkpoint": "contact_randomization",
+    "sha256": "8777afadeccc9eb5bcd9f9f9a9f7e230ddce5fe74b797622c48d479c88fd4d8b"
+  }
+]
