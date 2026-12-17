@@ -91,6 +91,9 @@ The local checks exercise the hold and drop rules, validate the reward-selection
 | Policy training | `train_pen.py train` | Development scores and the checkpoint written to `best.zip`. |
 | Reward comparison | `train_pen.py evaluate` and `eureka_search.py` | Match the trial IDs, then compare holds, drops, and final angles. |
 | The policy replay | `replay_policy.py` | The caption agrees with the matching evaluation row. |
+| Pose telemetry | `run_pen_pose.py` | Compare held targets on the same turns and check how old the readings were. |
+| Grip and surface conditions | `run_pen_contact.py` | Check held targets, drops, and the pen–hand friction applied in MuJoCo. |
+| Camera measurements | `pen_camera_benchmark.py` and `run_pen_camera_control.py` | Check marker coverage, angle error, and held targets with RGB measurements in the control loop. |
 
 For a recorded end-to-end check, replay the original test turn that the refined policy held.
 
@@ -105,6 +108,10 @@ The local Eureka adaptation is in the [Eureka comparison](eureka-comparison/READ
 
 The fixed refined reward won all three new training pairs. It held 60 of 144 targets across those pairs, compared with 21 for the standard reward, with zero drops for either policy. [Replication results](eureka-comparison/multi-seed/summary.md)
 
-For the planned perception experiment, pick one winner using clean selection trials and one using trials with mild observation noise. Use the same pool of trained policies for both selections. Freeze the selection rules, then use a fresh test split to report clean performance and performance with a stronger, previously unseen noise level. Add noise to the pose the policy receives and score the simulator's underlying pose and physical contact.
+## Disturbance experiments
 
-This tests whether a reward selected under observation noise holds up better on simulated pen turns. Eureka ran a separate curriculum for continuous spinning, and DrEureka already explored generated rewards and physics randomization for sim-to-real transfer. [Eureka paper](https://eureka-research.github.io/assets/eureka_paper.pdf#page=8) · [DrEureka](https://eureka-research.github.io/dr-eureka/)
+- [Pose telemetry](experiments/pose/README.md) covers measurement jitter, calibration offsets, delay, and intermittent outages. The simulator's true pose and contact determine the score.
+- [Grip and surface conditions](experiments/contact/README.md) vary friction in MuJoCo pen–hand contacts. The presets approximate slick or contaminated surfaces.
+- [Camera measurements](experiments/camera/README.md) use rendered RGB views under varied lights, plus image-plane proxies for lens dust, droplets, and glare. A task lamp changes the rendered scene.
+
+The experiments reserve separate reset seeds for development and final testing.
