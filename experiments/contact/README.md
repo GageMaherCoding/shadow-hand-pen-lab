@@ -1,0 +1,35 @@
+# Pen grip under contact disturbances
+
+The simulator starts every paired rollout from the same settled dry grasp. It then applies the contact condition to the pen and fingers. The controller receives the resulting simulated pose, and the standard evaluator scores physical contact, angular error, and drops.
+
+Water-film presets reduce tangential and twisting friction across the pen–hand interface. The powder preset lowers grip at the thumb and index finger. The grit preset increases grip at the palm and little-finger base. They are controlled contact proxies, with multipliers chosen to probe sensitivity. Contact dimensions, solver properties, and unrelated contacts keep their original values. [MuJoCo contact rules at 3.10.0](https://github.com/google-deepmind/mujoco/blob/3.10.0/doc/modeling.rst#contact-parameters)
+
+## Frozen-policy benchmark
+
+Each of the six original checkpoints ran the same 32 turns, with simulator reset seeds 8000–8031 balanced across 8° and 12° targets and four directions. Each reward column pools the same 32 cases across its three training seeds.
+
+| Contact condition | Standard holds | Refined holds | Standard drops | Refined drops |
+| --- | ---: | ---: | ---: | ---: |
+| Dry | 20/96 | 41/96 | 0/96 | 0/96 |
+| Water film, 80% of original friction | 17/96 | 36/96 | 0/96 | 0/96 |
+| Water film, 55% | 13/96 | 30/96 | 0/96 | 0/96 |
+| Water film, 30% | 1/96 | 4/96 | 45/96 | 24/96 |
+| Powdery thumb and index, 50% | 16/96 | 40/96 | 0/96 | 0/96 |
+| Gritty palm and little-finger base, 135% | 21/96 | 43/96 | 0/96 | 0/96 |
+
+The lowest-friction condition increased drops in every training seed. The refined policies kept a relative advantage but held only four targets across the three runs. The local powder and grit perturbations had smaller effects at these settings. [Per-seed scores](benchmark/summary.csv) · [Paired trials](benchmark/trials.csv) · [Protocol](benchmark/design.json)
+
+The replay uses the same refined checkpoint for seed 8003. The dry pen reached 1.87° error and held. With heavy water-film friction it dropped and finished at 16.46°. This is the first matched trial for checkpoint 23 where dry held and heavy water film dropped. [Side-by-side replay](benchmark/dry-vs-heavy-water-film.mp4)
+
+## Reproduce
+
+Run from the repository root.
+
+```sh
+.venv/bin/python -m unittest -v test_pen_contact
+.venv/bin/python run_pen_contact.py --out runs/contact-benchmark
+.venv/bin/python replay_pen_contact.py --policy eureka-comparison/multi-seed/checkpoints/seed-23/refined.zip \
+  --seed 8003 --condition water_film_heavy --out runs/dry-vs-heavy-water-film.mp4
+```
+
+The checks verify exact dry reset and trajectory parity, equivalent nominal contact-pair physics, actual effective friction at runtime, contact scope, and independence after reset.
