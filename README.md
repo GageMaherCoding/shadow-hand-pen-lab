@@ -4,12 +4,14 @@
 
 Can a simulated five-finger hand turn a pen toward a target and keep its grip when the measurements become unreliable? This project trains PPO policies for 8° and 12° turns in MuJoCo, then tests frozen policies on matched starting grasps and goals. A successful hold requires the pen to stay within 5° of the target and in contact for the final ten simulator steps, with zero drops during the trial.
 
+![Two simulated Shadow Hands turn a pen toward a ghost target from the same starting grasp. The standard reward policy ends 5.51 degrees from the target and misses the hold. The refined reward policy ends 4.16 degrees away and holds it.](eureka-comparison/paired-pen-turn.gif)
+
+In this selected 12° turn (seed 4007), the standard policy misses the hold and the refined policy holds. The results below come from a later comparison across three training seeds. [Full replay](eureka-comparison/paired-pen-turn.mp4) · [Recorded trial](eureka-comparison/held-out-trials.csv)
+
 - **Reward design.** ChatGPT proposed reward recipes with fixed terms, and a local port of Eureka’s feedback and selection logic ranked the candidates. The refined recipe held **60 of 144** targets versus **21 of 144** for Farama’s standard reward, leading in all three matched training seed pairs. Neither group dropped the pen. [Per-seed results and reproduction](eureka-comparison/multi-seed/summary.md) · [Reward adaptation and attribution](eureka-comparison/README.md)
 - **Sensor robustness.** Both groups used the refined reward and the same PPO training budget. Injecting telemetry faults during training raised holds from **14 to 24 out of 144** in the harshest held-out profile. Across all six disturbed profiles, holds fell from **229 to 160 out of 864**. The improvement was specific to the combined stress profile. [All 2,016 trial scores, six checkpoints, and reproduction](experiments/pose/augmentation/README.md)
 
 ![Hold rates for the reward comparison and both telemetry comparisons, with the number of successful holds and total turns labeled beside each bar.](experiments/portfolio-results.png)
-
-[Watch the eight-second side-by-side replay](eureka-comparison/paired-pen-turn.mp4). It shows one selected 12° turn from the original held-out reward comparison, seed 4007. The standard policy finished 5.51° from the target and missed the hold. The refined policy finished 4.16° away and held it. [Recorded trial](eureka-comparison/held-out-trials.csv)
 
 These results cover small simulated turns across three training seeds and the specific faults tested. Start with [Mac setup](#set-up-on-a-mac) to re-score the archived checkpoints.
 
