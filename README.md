@@ -1,72 +1,34 @@
 # Shadow Hand Pen Lab
 
-## Portfolio case study
+This project trains a five-finger Shadow Hand in MuJoCo to turn a pen inside its grasp and hold a requested orientation. A PPO policy issues 18 finger commands while both wrist commands stay at their midpoints. The experiment compares reward designs on the same starting grasps and goals, then measures how the learned policies respond to sensor and grip faults.
 
-Can a simulated five-finger hand turn a pen toward a target and keep its grip when the measurements become unreliable? This project trains PPO policies for 8° and 12° turns in MuJoCo, then tests frozen policies on matched starting grasps and goals. A successful hold requires the pen to stay within 5° of the target and in contact for the final ten simulator steps, with zero drops during the trial.
+**Main result.** A fixed refined reward increased successful holds from **21 to 60 of 144 paired evaluations** across three independently trained policy pairs. Mean final angle error fell from **7.81° to 6.34°**. Neither reward dropped the pen in this matched test. [Raw trials and replication protocol](eureka-comparison/multi-seed/summary.md)
 
 ![Two matched Shadow Hand replays with a shaded 5-degree target guide and a meter for 3D angle error. The standard reward keeps its grip but misses at 6.6 degrees. The refined reward holds at 2.5 degrees. In the slippery-grip replay, the dry-grip policy drops the pen and the varied-grip policy holds it.](eureka-comparison/paired-pen-turn.gif)
 
-The GIF replays two selected **12° turns** from the benchmarks, each from the same starting grasp within its pair. In the reward comparison (reset seed 6046), the standard policy finishes **6.62°** from the target and the refined policy holds at **2.46°**. In the slippery-grip comparison (reset seed 8079), the dry-grip policy drops the pen while the varied-grip policy holds at **2.77°**. Across all 96 turns at that friction setting, varied-grip training reduced drops from **6 to 0** and held fewer targets (**18 vs. 24**). [Grip benchmark and reproduction](experiments/contact/README.md#training-for-changing-grip)
+The GIF shows two selected **12° turns**. In the reward comparison, the standard policy keeps contact at **6.62°** error and the refined policy holds at **2.46°**. In the slippery-grip comparison, the dry-grip policy drops the pen while the varied-grip policy holds at **2.77°**. [Reward trial 6046](eureka-comparison/multi-seed/paired-trials.csv) · [Grip trial 8079](experiments/contact/continuation/trials.csv)
 
-The shaded tips show the 5° window in the camera view. The meter uses the full 3D angle error. Each square tracks one recent step and turns green when the pen is in contact and within 5° with no drop. A hold requires all ten squares to be green at the end.
+## What counts as success
 
-- **Reward design.** ChatGPT proposed reward recipes with fixed terms, and a local port of Eureka’s feedback and selection logic ranked the candidates. The refined recipe held **60 of 144** targets versus **21 of 144** for Farama’s standard reward, leading in all three matched training seed pairs. Neither group dropped the pen. [Per-seed results and reproduction](eureka-comparison/multi-seed/summary.md) · [Reward adaptation and attribution](eureka-comparison/README.md) · [Initial standard-versus-refined replay](eureka-comparison/paired-pen-turn.mp4)
-- **Sensor robustness.** Both groups used the refined reward and the same PPO training budget. Injecting telemetry faults during training raised holds from **14 to 24 out of 144** in the harshest held-out profile. Across all six disturbed profiles, holds fell from **229 to 160 out of 864**. The improvement was specific to the combined stress profile. [All 2,016 trial scores, six checkpoints, and reproduction](experiments/pose/augmentation/README.md)
+A **hold** requires hand contact and a 3D pen-axis error of at most 5° at every step of the final ten-step window. A **drop** occurs if the pen center falls below 4 cm at any point and disqualifies the hold. A policy can keep its grip and still miss the angle or duration criterion. Mean final angle error measures precision separately. All three metrics come from simulator state and contacts. [Scoring implementation](pen_lab.py)
 
-![Hold rates for the reward comparison and both telemetry comparisons, with the number of successful holds and total turns labeled beside each bar.](experiments/portfolio-results.png)
-
-These results cover small simulated turns across three training seeds and the specific faults tested. Start with [Mac setup](#set-up-on-a-mac) to re-score the archived checkpoints.
-
-## Open the simulation
-
-Double-click `Open Pen Simulator.command` in Finder to watch the turn in MuJoCo. Drag to orbit, scroll to zoom, and close the viewer when finished. The solid pen is the simulated object. The translucent pen at the side shows the target direction.
-
-The simulation uses Farama's `HandManipulatePenRotate-v1` environment, which gives the five-finger Shadow Hand 20 position commands. Everything runs locally on the Mac. [Environment documentation](https://robotics.farama.org/main/envs/shadow_dexterous_hand/manipulate_pen/)
-
-## What the first test shows
-
-- **Scripted turn.** In starting pose 7, fixed finger positions reduced the pen's long-axis error from **6.08° to 2.87°** while the wrist commands stayed fixed. The pen stayed in contact with the hand and within 5° of the target for the final 10 simulator steps. This demonstration replays one starting pose that was used to select the commands.
-- **Neutral baseline.** On 20 ordinary target draws starting at seed 1000, leaving all commands at their midpoint held the target in **0 of 20** trials, with **0 drops** and a mean final angular error of **81.32°**. These are full benchmark targets. The small scripted turn has a separate starting pose and target.
-
-A held target means the pen is within 5° and in contact with the hand on each of the last 10 steps. A trial counts as a drop if the pen center falls below 4 cm at any point.
-
-## How the code works
-
-1. `reset_demo` puts the hand and pen in a repeatable starting pose. It rotates the target direction a small amount away from the pen's starting direction.
-2. `finger_commands` maps named joints to positions. `measure` ramps toward those positions gradually, steps the simulator, and reads back the pen's pose and physical contacts at each step.
-3. `axis_error` measures the angle between the pen and target directions in degrees. The baseline calls the same measurement code on the simulator's ordinary goal draws with neutral commands.
+The shaded tips in the GIF show the target window in the camera view. The meter shows the full 3D angle error. Each square tracks one recent step, and all ten squares must be green at the end for a successful hold.
 
 ## Set up on a Mac
 
-From the repository root, create a Python 3.12 environment with `uv` and install the pinned simulator and training packages.
+From a fresh checkout, create a Python 3.12 environment with [uv](https://docs.astral.sh/uv/) and install the pinned simulator and training packages. These commands use CPU inference and run without opening a viewer.
 
 ```sh
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r training-requirements.txt
+.venv/bin/python verify_pen_replication.py
 ```
 
-Run the following commands from the repository root.
-
-## Run the measurements
-
-```sh
-.venv/bin/python pen_lab.py
-.venv/bin/python pen_lab.py --baseline 20 --seed 1000
-```
-
-## Matched small-turn benchmark
-
-`pen_benchmark.py` gives each starting grasp a target exactly 8° or 12° from the pen's starting direction. The targets are evenly balanced across four directions. [The trial plan](pen_trials.py) defines separate reset seeds for development (8 turns), reward selection (16), the original final test (24), and the replication (48). Eureka requires the full selection split when it ranks reward candidates.
-
-The neutral controller held **0 of 8** development targets, with **0 drops** and a **10.17°** mean final angular error. See [the per-trial results](development-baseline.csv). Reserve the final test trials until the reward selection rules and policies are fixed.
-
-```sh
-.venv/bin/python pen_benchmark.py --split development
-```
+The verification command checks the six checkpoint hashes and replays all **288 policy rollouts**, then compares each hold, drop, and final angle with the archived trial. The expected output is **21/144** standard holds, **60/144** refined holds, and zero drops for both. On Apple Silicon, the test suite also runs headlessly with `.venv/bin/python -m unittest discover -v`.
 
 ## Standard-reward training
 
-Two CPU PPO runs completed 204,800 simulator steps each with seed 19. Both used Farama's dense rotation reward, the same 8° and 12° target distribution, and four synchronous environments. The neural policy commanded 18 finger actuators while the two wrist commands stayed at their midpoints. The second policy also received the direction of the target relative to the current pen axis, computed from the same pose readings. [Farama rewards](https://robotics.farama.org/envs/shadow_dexterous_hand/manipulate_pen/#rewards) · [PPO implementation](https://stable-baselines3.readthedocs.io/en/v2.9.0/modules/ppo.html)
+The first experiment tested **how the target was represented**. Two CPU PPO runs used Farama's dense rotation reward, seed 19, 204,800 simulator steps, the same 8° and 12° target distribution, and four synchronous environments. The second policy also received the target direction expressed in the pen's current coordinate frame. This feature makes the direction to turn explicit using pose readings the original policy already receives. [Feature implementation](train_pen.py) · [Farama environment and reward](https://robotics.farama.org/envs/shadow_dexterous_hand/manipulate_pen/#rewards) · [PPO implementation](https://stable-baselines3.readthedocs.io/en/v2.9.0/modules/ppo.html)
 
 | Policy | Targets held | Drops | Mean final angle error |
 | --- | ---: | ---: | ---: |
@@ -74,9 +36,9 @@ Two CPU PPO runs completed 204,800 simulator steps each with seed 19. Both used 
 | PPO with raw observations | 1 / 16 | 0 / 16 | 10.86° |
 | PPO with pen-relative goal | 3 / 16 | 0 / 16 | 7.57° |
 
-All three controllers saw the same 16 trials in the selection split, after choosing PPO checkpoints on the development split. All of the strongest policy's holds were on 8° turns. On a separate check, each identical grasp received opposite targets. The trained policy moved the pen at least 2° toward both requested directions without dropping in 5 of 8 pairs. Neutral commands scored 0 of 8. In the recorded successful rollout, target error fell from 8.00° to 1.54°. The pen axis rotated 6.48° relative to the palm while the palm itself rotated 0.06°.
+All three controllers saw the same 16 trials in the selection split, after choosing PPO checkpoints on a separate development split. The relative-goal policy held three targets, all at 8°, and had the smallest average error. This one training seed is an early feature comparison. It motivates using the same relative-goal observation in both arms of the final reward experiment.
 
-The result shows goal-dependent turning in one training seed. This checkpoint is the standard-reward control in the [paired Eureka comparison](eureka-comparison/README.md).
+A separate opposite-goal check tested whether turning responds to the target. From identical grasps, the learned policy moved the pen at least 2° in both requested directions in **5 of 8** pairs, while neutral commands did so in **0 of 8**. In one successful rollout the pen axis turned 6.48° relative to the palm, which turned 0.06°.
 
 [Saved policy](standard-reward/policy.zip) · [Replay](standard-reward/trained-pen-turn.mp4) · [Training curves](standard-reward/training-curve.png) · [Individual paired trials](standard-reward/paired-evaluation.csv) · [Opposite-goal check](standard-reward/opposite-goals.csv)
 
@@ -96,6 +58,42 @@ mkdir -p runs
 .venv/bin/python check_pen_direction.py --policy standard-reward/policy.zip --out runs/pen-opposite-evaluation.csv
 ```
 
+## Reward-design experiment
+
+The final comparison tested **what the policy was rewarded for**. It held the goal-relative observations, PPO settings, and training budget fixed. ChatGPT proposed bounded reward recipes, and a local port of Eureka's feedback and selection logic ranked candidates on the selection trials. The refined recipe rewards progress toward the desired pen angle, rewards alignment while maintaining contact, and penalizes drops. After the recipe was frozen, we trained three new matched policy pairs and re-scored them on the same 48 held-out turns per pair. [Reward adaptation and attribution](eureka-comparison/README.md) · [Trial plan](pen_trials.py)
+
+| Goal angle | Standard holds | Refined holds |
+| --- | ---: | ---: |
+| 8° | 15 / 72 | 39 / 72 |
+| 12° | 6 / 72 | 21 / 72 |
+| **Total** | **21 / 144** | **60 / 144** |
+
+The refined recipe led in all three independently trained pairs. These are repeated tests of the same 48 held-out goals across three seeds. The 12° result still leaves 51 of 72 turns unheld, which gives a concrete baseline for extending turn range. [Per-seed results and reproduction](eureka-comparison/multi-seed/summary.md) · [Initial standard-versus-refined replay](eureka-comparison/paired-pen-turn.mp4)
+
+## Wider-turn follow-up
+
+We continued all three refined checkpoints with either fixed 8°/12°/20° goals or progressively wider goals. Both treatments used **65,536 additional steps per policy**. At 12°, the starting policies held **21 of 72** targets and both continuations held **20 of 72**. At 20°, every treatment held **0 of 72**, with zero drops. The 8° waypoint pilot also held **0 of 48** 20° targets on fresh grasps, matching its direct-goal control. [Protocols, checkpoints, trial records, and commands](experiments/curriculum/README.md)
+
+## Disturbance experiments
+
+- **Pose telemetry.** With reward and training budget held fixed, training on faults increased holds from **14 to 24 of 144** in the harshest held-out profile. Across all six disturbed profiles, holds fell from **229 to 160 of 864**. [All 2,016 scores, six checkpoints, and commands](experiments/pose/augmentation/README.md)
+- **Slippery grip.** Under the held-out friction setting shown in the GIF, varying friction during continuation reduced drops from **6 to 0 of 96** and reduced successful holds from **24 to 18 of 96**. [Grip benchmark](experiments/contact/README.md#training-for-changing-grip)
+- **Camera measurements.** Rendered RGB views test marker-based pose tracking under illumination changes, dust, droplets, and glare. The camera-driven policy is also evaluated in the control loop. [Camera experiments](experiments/camera/README.md)
+
+![Hold rates for the reward comparison and both telemetry comparisons, with the number of successful holds and total turns labeled beside each bar.](experiments/portfolio-results.png)
+
+## Open the simulation
+
+Double-click [Open Pen Simulator.command](Open%20Pen%20Simulator.command) in Finder. Drag to orbit, scroll to zoom, and close the viewer when finished. The solid pen is the object and the translucent pen shows the target direction.
+
+The scripted diagnostic demo starts from a selected grasp and sends fixed finger commands. Its pen-axis error falls from **6.08° to 2.87°**. Neutral commands hold **0 of 20** tasks on Farama's ordinary target draws, which use a different target distribution from the 8° and 12° benchmark. The matched small-turn development set gives neutral commands **0 of 8** holds and a **10.17°** mean final angle error. [Development scores](development-baseline.csv)
+
+```sh
+.venv/bin/python pen_lab.py
+.venv/bin/python pen_lab.py --baseline 20 --seed 1000
+.venv/bin/python pen_benchmark.py --split development
+```
+
 ## Verify a change
 
 The local checks exercise the hold and drop rules, validate the reward-selection trials, and compare real MuJoCo rollouts under both rewards. The feature map below shows how to exercise each path. [Lauren Tan’s talk on verification](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=580s)
@@ -110,6 +108,7 @@ The local checks exercise the hold and drop rules, validate the reward-selection
 | Policy training | `train_pen.py train` | Development scores and the checkpoint written to `best.zip`. |
 | Reward comparison | `train_pen.py evaluate` and `eureka_search.py` | Match the trial IDs, then compare holds, drops, and final angles. |
 | The policy replay | `replay_policy.py` | The caption agrees with the matching evaluation row. |
+| Wider-turn continuation | `train_pen_curriculum.py` | Both treatments receive the same PPO step budget and use the same held-out goals. |
 | Pose telemetry | `run_pen_pose.py` | Compare held targets on the same turns and check how old the readings were. |
 | Grip and surface conditions | `run_pen_contact.py` | Check held targets, drops, and the pen–hand friction applied in MuJoCo. |
 | Camera measurements | `pen_camera_benchmark.py` and `run_pen_camera_control.py` | Check marker coverage, angle error, and held targets with RGB measurements in the control loop. |
@@ -121,16 +120,6 @@ For a recorded end-to-end check, replay the original test turn that the refined 
   --split test --seed 4007 --out runs/verified-pen-turn.mp4
 ```
 
-## Reward-design experiment
+## Scope and credits
 
-The local Eureka adaptation is in the [Eureka comparison](eureka-comparison/README.md). It completed two rounds and a final comparison on 24 paired trials. The refined reward held 8 targets, compared with 5 for the standard reward. Both had zero drops and similar mean final angle error.
-
-The fixed refined reward won all three new training pairs. It held 60 of 144 targets across those pairs, compared with 21 for the standard reward, with zero drops for either policy. [Replication results](eureka-comparison/multi-seed/summary.md)
-
-## Disturbance experiments
-
-- [Pose telemetry](experiments/pose/README.md) covers measurement jitter, calibration offsets, delay, and intermittent outages. The simulator's true pose and contact determine the score.
-- [Grip and surface conditions](experiments/contact/README.md) vary friction in MuJoCo pen–hand contacts. The presets approximate slick or contaminated surfaces.
-- [Camera measurements](experiments/camera/README.md) use rendered RGB views under varied lights, plus image-plane proxies for lens dust, droplets, and glare. A task lamp changes the rendered scene.
-
-The experiments reserve separate reset seeds for development and final testing.
+Results describe MuJoCo rollouts on controlled pen turns and simulated faults. The starting grasps and goal angles are specified in each benchmark protocol. The work builds on Farama's `HandManipulatePenRotate-v1`, MuJoCo, and Stable-Baselines3. The Eureka port retains its [original license notice](LICENSE-Eureka.txt) and [pinned source attribution](eureka-comparison/README.md#what-came-from-eureka).

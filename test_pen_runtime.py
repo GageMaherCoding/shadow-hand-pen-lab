@@ -16,8 +16,9 @@ from stable_baselines3 import PPO
 import torch
 
 from pen_benchmark import ANGLES, SPLITS, TURN_AXES, reset_for_trial, trials
-from pen_lab import HoldTracker, TASK, measure_controller
+from pen_lab import HoldTracker, TASK, axis_error, measure_controller
 from pen_rewards import ShapedReward, load_reward, validate_reward
+from run_pen_waypoints import WAYPOINT_DEG, waypoint_observation
 from train_pen import RelativeGoal, SmallTurns, policy_controller
 
 
@@ -25,6 +26,17 @@ LAB = Path(__file__).resolve().parent
 
 
 class ScoringTests(unittest.TestCase):
+    def test_waypoint_limits_the_command_and_preserves_the_scored_goal(self):
+        pose = np.array([0., 0., 0., 1., 0., 0., 0.])
+        goal = pose.copy()
+        turn = np.deg2rad(10)
+        goal[3:] = [np.cos(turn), 0., np.sin(turn), 0.]
+        observation = {"achieved_goal": pose, "desired_goal": goal}
+        command = waypoint_observation(observation)
+        self.assertAlmostEqual(axis_error(pose, observation["desired_goal"]), 20.0)
+        self.assertAlmostEqual(axis_error(pose, command["desired_goal"]), WAYPOINT_DEG)
+        self.assertAlmostEqual(axis_error(command["desired_goal"], goal), 20.0 - WAYPOINT_DEG)
+
     def test_hold_window_across_state_transitions(self):
         good = (5.0, True, 0.04)
         transitions = tuple(product((5.0, 5.01), (True, False), (0.04, 0.039)))
@@ -92,6 +104,16 @@ class SimulatorTests(unittest.TestCase):
         self.assertEqual(set(reference), set(actual))
         for name in reference:
             np.testing.assert_array_equal(reference[name], actual[name], err_msg=name)
+
+    def test_changing_goal_range_preserves_the_seeded_grasp(self):
+        with SmallTurns() as env:
+            env.set_turn_angles((8.0,))
+            early, _ = env.reset(seed=14200)
+            env.set_turn_angles((20.0,))
+            late, _ = env.reset(seed=14200)
+        np.testing.assert_array_equal(early["achieved_goal"], late["achieved_goal"])
+        self.assertAlmostEqual(axis_error(early["achieved_goal"], early["desired_goal"]), 8.0)
+        self.assertAlmostEqual(axis_error(late["achieved_goal"], late["desired_goal"]), 20.0)
 
     def test_reward_wrapper_keeps_physics_observations_and_episode_flags(self):
         recipe = load_reward(LAB / "eureka-comparison/recipes/refined.json")

@@ -1,0 +1,105 @@
+{
+  "task": "HandManipulatePenRotate-v1",
+  "waypoint_limit_deg": 8.0,
+  "score_goal": "Original 20-degree simulator goal",
+  "treatments": [
+    "direct",
+    "waypoint"
+  ],
+  "checkpoints": [
+    {
+      "training_seed": 23,
+      "sha256": "4398ba0e9dc141c908b58fd4dcec6e99fe0aef418e552b7835114ef463b1409c"
+    },
+    {
+      "training_seed": 41,
+      "sha256": "844745c74a9d7de4b2aee5aec1ddfcf3ec61dfdab08b3ae44526634b120e6ea2"
+    },
+    {
+      "training_seed": 67,
+      "sha256": "92f4283f6a7a2c7fdf12c81ccee386d3772473fe4a36e0e04e075c490daea5a3"
+    }
+  ],
+  "cases": [
+    {
+      "seed": 9900,
+      "angle_deg": 20.0,
+      "direction": "local+x"
+    },
+    {
+      "seed": 9901,
+      "angle_deg": 20.0,
+      "direction": "local-x"
+    },
+    {
+      "seed": 9902,
+      "angle_deg": 20.0,
+      "direction": "local+y"
+    },
+    {
+      "seed": 9903,
+      "angle_deg": 20.0,
+      "direction": "local-y"
+    },
+    {
+      "seed": 9904,
+      "angle_deg": 20.0,
+      "direction": "local+x"
+    },
+    {
+      "seed": 9905,
+      "angle_deg": 20.0,
+      "direction": "local-x"
+    },
+    {
+      "seed": 9906,
+      "angle_deg": 20.0,
+      "direction": "local+y"
+    },
+    {
+      "seed": 9907,
+      "angle_deg": 20.0,
+      "direction": "local-y"
+    },
+    {
+      "seed": 9908,
+      "angle_deg": 20.0,
+      "direction": "local+x"
+    },
+    {
+      "seed": 9909,
+      "angle_deg": 20.0,
+      "direction": "local-x"
+    },
+    {
+      "seed": 9910,
+      "angle_deg": 20.0,
+      "direction": "local+y"
+    },
+    {
+      "seed": 9911,
+      "angle_deg": 20.0,
+      "direction": "local-y"
+    },
+    {
+      "seed": 9912,
+      "angle_deg": 20.0,
+      "direction": "local+x"
+    },
+    {
+      "seed": 9913,
+      "angle_deg": 20.0,
+      "direction": "local-x"
+    },
+    {
+      "seed": 9914,
+      "angle_deg": 20.0,
+      "direction": "local+y"
+    },
+    {
+      "seed": 9915,
+      "angle_deg": 20.0,
+      "direction": "local-y"
+    }
+  ]
+}

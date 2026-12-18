@@ -47,13 +47,21 @@ class SmallTurns(gym.ActionWrapper):
     def __init__(self):
         super().__init__(gym.make(TASK, reward_type="dense"))
         self.action_space = gym.spaces.Box(-1.0, 1.0, (18,), dtype=np.float32)
+        self.turn_angles = ANGLES
 
     def action(self, action):
         return finger_action(action)
 
+    def set_turn_angles(self, angles):
+        """Change the target angles sampled from the next episode onward."""
+        values = tuple(angles)
+        if not values or not all(0 < angle <= 180 for angle in values):
+            raise ValueError("turn angles must be a non-empty sequence in (0, 180]")
+        self.turn_angles = values
+
     def reset(self, *, seed=None, options=None):
         obs, info = self.env.reset(seed=seed, options=options)
-        angle = float(self.np_random.choice(ANGLES))
+        angle = float(self.np_random.choice(self.turn_angles))
         direction = str(self.np_random.choice(tuple(TURN_AXES)))
         return set_turn_goal(self, obs, angle, direction), info
 

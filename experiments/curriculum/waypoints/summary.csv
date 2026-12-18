@@ -1,0 +1,9 @@
+training_seed,treatment,trials,held_target,drops,mean_final_error_deg
+23,direct,16,0,0,15.5963648125
+23,waypoint,16,0,0,15.18971075
+41,direct,16,0,0,13.9849676875
+41,waypoint,16,0,0,14.215507312500002
+67,direct,16,0,0,13.931548125
+67,waypoint,16,0,0,14.580435625
+all,direct,48,0,0,14.504293541666664
+all,waypoint,48,0,0,14.6618845625
